@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import RedirectView
 from rest_framework.permissions import AllowAny
 from drf_spectacular.views import (
     SpectacularAPIView,
@@ -8,6 +9,7 @@ from drf_spectacular.views import (
 )
 
 urlpatterns = [
+    path("", RedirectView.as_view(url="/api/docs/", permanent=False), name="home"),
     path("admin/", admin.site.urls),
     path("api/", include("restaurant.urls")),
     path(

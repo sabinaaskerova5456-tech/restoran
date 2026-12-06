@@ -103,6 +103,9 @@ class MaisonApiTests(TestCase):
         self.assertEqual(response.json()["profile"]["email"], "email-login@maison.kg")
 
     def test_public_docs_and_schema_do_not_require_authentication(self):
+        root = self.client.get("/")
+        self.assertEqual(root.status_code, 302)
+        self.assertEqual(root["Location"], "/api/docs/")
         self.assertEqual(self.client.get("/api/docs/").status_code, 200)
         self.assertEqual(self.client.get("/api/redoc/").status_code, 200)
         schema = self.client.get("/api/schema/")
